@@ -1,0 +1,49 @@
+info:
+  name: login
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/login"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "master@epc.com",
+        "password": "abc@1234"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        // Extract token from response
+        const json = res.getBody();
+
+        // Option 1: If your response is directly the token object
+        if (json.token) {
+            bru.setEnvVar("AUTH_TOKEN", json.token);
+            console.log("✅ AUTH_TOKEN saved: " + json.token.substring(0, 30) + "...");
+        }
+
+        // Option 2: If your response is wrapped (e.g. { success: true, data: { token: "..." } })
+        else if (json.data && json.data.token) {
+            bru.setEnvVar("AUTH_TOKEN", json.data.token);
+            console.log("✅ AUTH_TOKEN saved");
+        }
+
+        // Option 3: If token is at root level
+        else if (json.access_token || json.accessToken) {
+            bru.setEnvVar("AUTH_TOKEN", json.access_token || json.accessToken);
+        }
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

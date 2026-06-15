@@ -1,0 +1,7 @@
+config/mysql/data
+
+symfony/vendor
+symfony/var
+
+react/node_modules
+react/dist

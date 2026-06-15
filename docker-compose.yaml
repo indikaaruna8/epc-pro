@@ -1,0 +1,78 @@
+version: "3.9"
+
+networks:
+  epc-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.30.0.0/24
+
+services:
+
+  php:
+    build:
+      context: .
+      dockerfile: ./config/php/Dockerfile
+    container_name: epc-pro-php
+    volumes:
+      - ./symfony:/var/www/symfony
+    working_dir: /var/www/symfony
+    networks:
+      epc-net:
+        ipv4_address: 10.30.0.10
+
+  bun:
+    build:
+      context: ./react
+      dockerfile: ../config/bun/Dockerfile
+    container_name: epc-pro-bun
+    ports:
+      - "8090:8080"   # host:container (FIXED)
+    volumes:
+      - ./react:/app
+      - ./react/node_modules:/app/node_modules
+
+    working_dir: /app
+    command: bun run dev
+    networks:
+      epc-net:
+        ipv4_address: 10.30.0.11
+
+  nginx:
+    build:
+      context: ./config/nginx
+    container_name: epc-pro-nginx
+    ports:
+      - "8005:80"     # FIXED (host 8005 → container 80)
+    depends_on:
+      - php
+      - bun
+    volumes:
+      - ./symfony:/var/www/symfony
+      - ./config/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      epc-net:
+        ipv4_address: 10.30.0.12
+  mailpit:
+    image: axllent/mailpit
+    container_name: epc-pro-mailpit
+
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+
+    networks:
+      - epc-net
+  mysql:
+    image: mysql:8
+    container_name: epc-pro-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: epc
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./config/mysql/data:/var/lib/mysql
+    networks:
+      epc-net:
+        ipv4_address: 10.30.0.13
