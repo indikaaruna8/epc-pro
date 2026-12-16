@@ -13,8 +13,8 @@ http:
     type: json
     data: |-
       {
-        "email": "master@epc.com",
-        "password": "abc@1234"
+        "username": "admin@epcpro.com",
+        "password": "admin@123"
       }
   auth: inherit
 

@@ -17,10 +17,13 @@ http:
           "preferred_name": "Indi",
           "contact_no": "+94770000000"
         }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{ AUTH_"
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

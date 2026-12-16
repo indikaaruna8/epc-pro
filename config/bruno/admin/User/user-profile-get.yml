@@ -5,11 +5,14 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/api/user-profiles"
-  auth: inherit
+  url: "{{baseUrl}}/api/users/553/profile"
+  auth:
+    type: bearer
+    token: "{{AUTH_TOKEN}}"
 
 settings:
   encodeUrl: true
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

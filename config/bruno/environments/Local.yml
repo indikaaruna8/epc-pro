@@ -2,3 +2,5 @@ name: Local
 variables:
   - name: baseUrl
     value: http://localhost:8005
+  - name: AUTH_TOKEN
+    value: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJpYXQiOjE3OTc0MjkzMjksImV4cCI6MTc5NzQzMjkyOSwicm9sZXMiOlsiUk9MRV9VU0VSIl0sInVzZXJuYW1lIjoiYWRtaW5AZXBjcHJvLmNvbSJ9.Ij2w1rsYV1Pa-dh8W4mHnAWtPG-uHjOA3rw2omYZZnjzB2m4uPHLl3nXKQT3yJ3yFDVWHm1EUlo5A5KQnXJlf-B0ZD3yfXMbSoA5SdTaA3khDFin_bovqUWjoDC6nnmfsDvHX0oj11eRe1HcftaNr5iZ9IHB3VAsTyAcBKUkY6SfUK3sXGmbVkdmg4a4oJehZ1l2FU_U3_KNMEl7F2howickOoh-OILwl3ToGtxaJR4jHRLVIkgUvk6VW-IoVCe9w_CgVN3KTvhcmJhUh9jsGnNGVuU9-1ZeW-pOQkvRZr2x0FiF5JLFnKeR12SBduDDg1ql7n8e5Y4l_SVMmt5dzA
